@@ -1,0 +1,30 @@
+sub808final
+S24 START
+BEGIN drumsynth-sub808
+RUN drumsynth-sub808 48000 64 64 0.217145 0.42371964 8064
+RUN drumsynth-sub808 44100 64 64 0.21690138 0.21690138 4800
+SLIDE 48000 v0 45->57 held0 phaseErr=2.9753779 ampRatio=0.76513 halfMs=61.771 end=179.5275
+SLIDE 48000 v0 45->57 held1 phaseErr=2.9753779 ampRatio=0.76513 halfMs=61.771 end=179.5275
+SLIDE 48000 v0 57->45 held0 phaseErr=0.3324558 ampRatio=0.76513 halfMs=101.812 end=150.4725
+SLIDE 48000 v0 57->45 held1 phaseErr=0.3324558 ampRatio=0.76513 halfMs=101.812 end=150.4725
+SLIDE 44100 v0 45->57 held0 phaseErr=2.4890522 ampRatio=0.76712 halfMs=61.791 end=179.5270
+SLIDE 44100 v0 45->57 held1 phaseErr=2.4890522 ampRatio=0.76712 halfMs=61.791 end=179.5270
+SLIDE 44100 v0 57->45 held0 phaseErr=1.3051127 ampRatio=0.76712 halfMs=101.837 end=150.4725
+SLIDE 44100 v0 57->45 held1 phaseErr=1.3051127 ampRatio=0.76712 halfMs=101.837 end=150.4725
+SLIDE 48000 v1 45->57 held0 phaseErr=2.9753781 ampRatio=0.76513 halfMs=0.021 end=220.0000
+SLIDE 48000 v1 45->57 held1 phaseErr=0.0000000 ampRatio=0.99995 halfMs=57.771 end=220.0000
+SLIDE 48000 v1 57->45 held0 phaseErr=0.3324560 ampRatio=0.76513 halfMs=0.021 end=110.0000
+SLIDE 48000 v1 57->45 held1 phaseErr=0.0000000 ampRatio=0.99995 halfMs=57.750 end=110.0000
+KEYS 48000 split repeat priority CC channels limits OK
+SLIDE 44100 v1 45->57 held0 phaseErr=2.4890523 ampRatio=0.76712 halfMs=0.023 end=220.0000
+SLIDE 44100 v1 45->57 held1 phaseErr=0.0000001 ampRatio=0.99995 halfMs=57.778 end=220.0000
+SLIDE 44100 v1 57->45 held0 phaseErr=1.3051126 ampRatio=0.76712 halfMs=0.023 end=110.0000
+SLIDE 44100 v1 57->45 held1 phaseErr=0.0000001 ampRatio=0.99995 halfMs=57.755 end=110.0000
+KEYS 44100 split repeat priority CC channels limits OK
+S24 DONE 1 0
+
+sub808mem
+S24 START
+BEGIN drumsynth-sub808
+MEMTEST drumsynth-sub808 1
+S24 DONE 1 0

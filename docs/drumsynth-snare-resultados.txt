@@ -1,0 +1,70 @@
+snarefinal
+S24 START
+BEGIN drumsynth-snare
+RUN drumsynth-snare 48000 65 65 0.30550417 0.43506441 7872
+RUN drumsynth-snare 44100 65 65 0.31665698 0.31665698 4800
+BAND 48000 0 32 0.00 rms=-23.910 peak=0.1304 low=-22.63/-26.81 high=-41.44/-46.10
+BAND 48000 0 32 0.25 rms=-23.834 peak=0.1497 low=-25.56/-29.59 high=-33.94/-38.45
+BAND 48000 0 32 0.50 rms=-22.790 peak=0.1638 low=-29.60/-33.66 high=-30.91/-35.42
+BAND 48000 0 32 0.75 rms=-21.825 peak=0.1708 low=-34.29/-38.52 high=-29.22/-33.81
+BAND 48000 0 32 1.00 rms=-21.171 peak=0.1764 low=-38.59/-42.59 high=-27.99/-32.68
+SPAN 48000 ver=0 vel=32 spread=2.740
+MODE ver=0 late=0 normalized=-35.033 dB
+MODE ver=0 late=1 normalized=-38.499 dB
+BAND 48000 0 127 0.00 rms=-11.849 peak=0.5176 low=-10.65/-14.50 high=-29.47/-33.78
+BAND 48000 0 127 0.25 rms=-11.773 peak=0.5943 low=-13.58/-17.27 high=-21.97/-26.13
+BAND 48000 0 127 0.50 rms=-10.729 peak=0.6502 low=-17.63/-21.34 high=-18.93/-23.10
+BAND 48000 0 127 0.75 rms=-9.765 peak=0.6778 low=-22.32/-26.20 high=-17.25/-21.49
+BAND 48000 0 127 1.00 rms=-9.110 peak=0.7001 low=-26.62/-30.28 high=-16.02/-20.36
+SPAN 48000 ver=0 vel=127 spread=2.740
+BAND 48000 2 32 0.00 rms=-24.160 peak=0.1298 low=-21.68/-28.11 high=-46.98/-70.20
+BAND 48000 2 32 0.25 rms=-24.515 peak=0.1486 low=-22.64/-28.77 high=-34.99/-50.37
+BAND 48000 2 32 0.50 rms=-24.864 peak=0.1578 low=-25.27/-30.66 high=-30.08/-41.62
+BAND 48000 2 32 0.75 rms=-24.714 peak=0.1638 low=-30.02/-34.99 high=-27.80/-36.90
+BAND 48000 2 32 1.00 rms=-24.354 peak=0.1647 low=-40.31/-45.20 high=-26.92/-34.83
+SPAN 48000 ver=2 vel=32 spread=0.703
+MODE ver=2 late=0 normalized=-53.240 dB
+MODE ver=2 late=1 normalized=-50.998 dB
+BAND 48000 2 127 0.00 rms=-12.117 peak=0.5190 low=-9.72/-15.79 high=-36.03/-58.80
+BAND 48000 2 127 0.25 rms=-12.410 peak=0.5981 low=-10.82/-16.46 high=-24.05/-39.05
+BAND 48000 2 127 0.50 rms=-12.512 peak=0.6378 low=-13.75/-18.46 high=-19.22/-30.31
+BAND 48000 2 127 0.75 rms=-12.110 peak=0.6647 low=-18.68/-22.97 high=-17.20/-25.85
+BAND 48000 2 127 1.00 rms=-11.657 peak=0.6716 low=-29.17/-33.56 high=-16.45/-24.00
+SPAN 48000 ver=2 vel=127 spread=0.855
+BAND 48000 1 32 0.00 rms=-24.629 peak=0.1363 low=-22.06/-28.71 high=-46.57/-69.89
+BAND 48000 1 32 0.25 rms=-24.933 peak=0.1484 low=-23.05/-29.39 high=-34.66/-50.03
+BAND 48000 1 32 0.50 rms=-25.088 peak=0.1535 low=-25.58/-31.36 high=-29.95/-41.37
+BAND 48000 1 32 0.75 rms=-24.780 peak=0.1609 low=-30.08/-35.78 high=-27.82/-36.82
+BAND 48000 1 32 1.00 rms=-24.359 peak=0.1639 low=-39.89/-45.83 high=-26.94/-34.83
+SPAN 48000 ver=1 vel=32 spread=0.729
+MODE ver=1 late=0 normalized=-6.931 dB
+MODE ver=1 late=1 normalized=-15.747 dB
+BAND 48000 1 127 0.00 rms=-12.586 peak=0.5433 low=-10.09/-16.39 high=-35.73/-58.50
+BAND 48000 1 127 0.25 rms=-12.812 peak=0.5895 low=-11.26/-17.09 high=-23.73/-38.71
+BAND 48000 1 127 0.50 rms=-12.708 peak=0.6407 low=-14.09/-19.18 high=-19.14/-30.07
+BAND 48000 1 127 0.75 rms=-12.164 peak=0.6700 low=-18.84/-23.76 high=-17.22/-25.78
+BAND 48000 1 127 1.00 rms=-11.661 peak=0.6740 low=-28.87/-34.22 high=-16.46/-23.99
+SPAN 48000 ver=1 vel=127 spread=1.151
+HITS 48000 first=80 split=0 tailerr=0
+ROLL 48000 spread=0.3392 dB
+BAND 44100 1 32 0.00 rms=-24.888 peak=0.1372 low=-22.15/-29.42 high=-47.32/-72.17
+BAND 44100 1 32 0.25 rms=-25.167 peak=0.1465 low=-23.16/-30.09 high=-35.08/-51.61
+BAND 44100 1 32 0.50 rms=-25.318 peak=0.1573 low=-25.79/-32.02 high=-30.12/-42.47
+BAND 44100 1 32 0.75 rms=-25.005 peak=0.1623 low=-30.42/-36.40 high=-27.94/-37.75
+BAND 44100 1 32 1.00 rms=-24.560 peak=0.1613 low=-40.56/-46.63 high=-27.10/-35.66
+SPAN 44100 ver=1 vel=32 spread=0.757
+BAND 44100 1 127 0.00 rms=-12.834 peak=0.5511 low=-10.19/-17.05 high=-36.10/-60.56
+BAND 44100 1 127 0.25 rms=-13.024 peak=0.5981 low=-11.35/-17.73 high=-23.81/-40.06
+BAND 44100 1 127 0.50 rms=-12.910 peak=0.6488 low=-14.25/-19.77 high=-19.07/-31.02
+BAND 44100 1 127 0.75 rms=-12.356 peak=0.6755 low=-19.02/-24.33 high=-17.17/-26.56
+BAND 44100 1 127 1.00 rms=-11.845 peak=0.6788 low=-28.97/-34.91 high=-16.51/-24.65
+SPAN 44100 ver=1 vel=127 spread=1.179
+HITS 44100 first=80 split=0 tailerr=0
+ROLL 44100 spread=0.3842 dB
+S24 DONE 1 0
+
+snaremem
+S24 START
+BEGIN drumsynth-snare
+MEMTEST drumsynth-snare 1
+S24 DONE 1 0
