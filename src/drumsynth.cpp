@@ -432,7 +432,7 @@ static void sub_event(Plugin* p,const uint8_t* m,float glide) {
 #endif
 }
 
-static float osc(Plugin* p) {
+static float osc(Plugin* p, float t, float pitch_ratio) {
   const float sr = sample_rate(p);
 #if defined(DRUMSYNTH_SINGLE_INDEX) && (DRUMSYNTH_SINGLE_INDEX == 2)
   if (p->type==HIHAT) {
@@ -498,10 +498,6 @@ static float osc(Plugin* p) {
     return sum;
   }
 #endif
-  const float t = control_value(p->tone, 0.5f, 0.0f, 1.0f);
-  const int pitch = control_int(p->pitch, 0, -36, 36);
-  const int octave = control_int(p->octave, 0, -3, 3);
-  const float pitch_ratio = semitone_ratio(static_cast<float>(pitch + octave * 12));
   float f0 = 55.0f * pitch_ratio;
 
 #if defined(DRUMSYNTH_SINGLE_INDEX) && (DRUMSYNTH_SINGLE_INDEX == 0)
@@ -662,21 +658,20 @@ static float osc(Plugin* p) {
   return 0.0f;
 }
 
-static float filter(Plugin* p, float x) {
+static float filter(Plugin* p, float x, float cutoff_ctl, float env_amt, int filter_type, float res, float& last_cutoff, float& f) {
   const float sr = sample_rate(p);
   x = finite_or(x, 0.0f);
   if (!finite_float(p->filt_lp)) p->filt_lp = 0.0f;
   if (!finite_float(p->filt_bp)) p->filt_bp = 0.0f;
 
-  const float cutoff_ctl = control_value(p->cutoff, 20000.0f, 0.0f, 20000.0f);
-  const float env_amt = control_value(p->filt_env_amt, 0.0f, -1.0f, 1.0f);
-  const int filter_type = control_int(p->filter_type, 0, 0, 2);
-  const float res = control_value(p->resonance, 0.0f, 0.0f, 0.98f);
   float cutoff = cutoff_ctl + p->filt_env * env_amt * 20000.0f;
   cutoff = clamp(cutoff, 0.0f, 20000.0f);
   cutoff = clamp(cutoff, 0.0f, sr * 0.45f);
+  if (cutoff != last_cutoff) {
+    last_cutoff = cutoff;
+    f = clamp(2.0f * sinf(kPi * cutoff / sr), 0.00001f, 0.95f);
+  }
 
-  const float f = clamp(2.0f * sinf(kPi * cutoff / sr), 0.00001f, 0.95f);
   const float damping = clamp(1.55f - res * 1.45f, 0.10f, 1.55f);
 
   p->filt_lp += f * p->filt_bp;
@@ -693,10 +688,8 @@ static float filter(Plugin* p, float x) {
   return finite_or(y, 0.0f);
 }
 
-static float distort_signal(Plugin* p, float x) {
+static float distort_signal(Plugin* p, float x, float mix, int t) {
   x = finite_or(x, 0.0f);
-  const float mix = control_value(p->dist_mix, 0.0f, 0.0f, 1.0f);
-  const int t = control_int(p->dist_type, 0, 0, 5);
   float wet = x;
 
   if (t == 0) {
@@ -950,6 +943,18 @@ static void run(LV2_Handle instance, uint32_t n) {
   handle_midi(p);
 #endif
 
+  // Pitch, filter routing and distortion controls are scalar LV2 ports.
+  const float osc_tone = control_value(p->tone, 0.5f, 0.0f, 1.0f);
+  const int pitch = control_int(p->pitch, 0, -36, 36);
+  const int octave = control_int(p->octave, 0, -3, 3);
+  const float pitch_ratio = semitone_ratio(static_cast<float>(pitch + octave * 12));
+  const float cutoff_ctl = control_value(p->cutoff, 20000.0f, 0.0f, 20000.0f);
+  const float env_amt = control_value(p->filt_env_amt, 0.0f, -1.0f, 1.0f);
+  const int filter_type = control_int(p->filter_type, 0, 0, 2);
+  const float res = control_value(p->resonance, 0.0f, 0.0f, 0.98f);
+  const float mix = control_value(p->dist_mix, 0.0f, 0.0f, 1.0f);
+  const int dist_type = control_int(p->dist_type, 0, 0, 5);
+  float last_cutoff = -1.f, filter_gain = 0.f;
   const float amp_attack = control_value(p->amp_attack, 0.0f, 0.0f, 1.0f);
   const float amp_decay = control_value(p->amp_decay, 0.0f, 0.0f, 1.0f);
   const float amp_release = control_value(p->amp_release, 0.0f, 0.0f, 1.0f);
@@ -1041,10 +1046,10 @@ static void run(LV2_Handle instance, uint32_t n) {
 #endif
 
 #if defined(DRUMSYNTH_SINGLE_INDEX) && (DRUMSYNTH_SINGLE_INDEX == 1)
-      const float raw = osc(p);
-      const float shaped = filter(p, raw);
+      const float raw = osc(p, osc_tone, pitch_ratio);
+      const float shaped = filter(p, raw, cutoff_ctl, env_amt, filter_type, res, last_cutoff, filter_gain);
       float y = clip(shaped * drv) * p->amp_env;
-      y = distort_signal(p, y);
+      y = distort_signal(p, y, mix, dist_type);
       p->declick = clamp(p->declick + declick_step, 0.0f, 1.0f);
       y *= p->declick;
       y = limit_output(y);
@@ -1067,10 +1072,10 @@ static void run(LV2_Handle instance, uint32_t n) {
       y=limit_output(y);
     }
 #elif defined(DRUMSYNTH_SINGLE_INDEX) && (DRUMSYNTH_SINGLE_INDEX == 2)
-      const float raw = osc(p);
-      const float shaped = filter(p, raw);
+      const float raw = osc(p, osc_tone, pitch_ratio);
+      const float shaped = filter(p, raw, cutoff_ctl, env_amt, filter_type, res, last_cutoff, filter_gain);
       float y = clip(shaped * drv) * p->amp_env;
-      y = distort_signal(p, y);
+      y = distort_signal(p, y, mix, dist_type);
       p->declick = clamp(p->declick + declick_step, 0.0f, 1.0f);
       y *= p->declick;
       y = limit_output(y);
@@ -1093,10 +1098,10 @@ static void run(LV2_Handle instance, uint32_t n) {
       y=limit_output(y);
     }
 #elif defined(DRUMSYNTH_SINGLE_INDEX) && (DRUMSYNTH_SINGLE_INDEX == 3)
-      const float raw = osc(p);
-      const float shaped = filter(p, raw);
+      const float raw = osc(p, osc_tone, pitch_ratio);
+      const float shaped = filter(p, raw, cutoff_ctl, env_amt, filter_type, res, last_cutoff, filter_gain);
       float y = clip(shaped * drv) * p->amp_env;
-      y = distort_signal(p, y);
+      y = distort_signal(p, y, mix, dist_type);
       p->declick = clamp(p->declick + declick_step, 0.0f, 1.0f);
       y *= p->declick;
       y = limit_output(y);
@@ -1119,10 +1124,10 @@ static void run(LV2_Handle instance, uint32_t n) {
       y=limit_output(y);
     }
 #elif defined(DRUMSYNTH_SINGLE_INDEX) && (DRUMSYNTH_SINGLE_INDEX == 4)
-      const float raw = osc(p);
-      const float shaped = filter(p, raw);
+      const float raw = osc(p, osc_tone, pitch_ratio);
+      const float shaped = filter(p, raw, cutoff_ctl, env_amt, filter_type, res, last_cutoff, filter_gain);
       float y = clip(shaped * drv) * p->amp_env;
-      y = distort_signal(p, y);
+      y = distort_signal(p, y, mix, dist_type);
       p->declick = clamp(p->declick + declick_step, 0.0f, 1.0f);
       y *= p->declick;
       y = limit_output(y);
@@ -1145,10 +1150,10 @@ static void run(LV2_Handle instance, uint32_t n) {
       y=limit_output(y);
     }
 #else
-    const float raw = osc(p);
-    const float shaped = filter(p, raw);
+    const float raw = osc(p, osc_tone, pitch_ratio);
+    const float shaped = filter(p, raw, cutoff_ctl, env_amt, filter_type, res, last_cutoff, filter_gain);
     float y = clip(shaped * drv) * p->amp_env;
-    y = distort_signal(p, y);
+    y = distort_signal(p, y, mix, dist_type);
     p->declick = clamp(p->declick + declick_step, 0.0f, 1.0f);
     y *= p->declick;
     y = limit_output(y);

@@ -2,6 +2,14 @@
 
 Six independent instruments. The S2400 build selects one voice per library with `DRUMSYNTH_SINGLE_INDEX`. Building without that selector retains the previous combined engine.
 
+## S2400 CPU1
+
+**[Download drumsynth for ARM64](https://github.com/TTplugs/drumsynth/releases/download/s2400-cpu1/drumsynth-S2400-CPU1-ARM64.zip)**
+
+Kick, Snare, HiHat, Tom, Clap and Sub808 now read tuning and routing controls once per block and reuse filter coefficients while the cutoff stays fixed.
+
+The ARM64 builds matched the previous release bit for bit in the audio tests at 44.1 and 48 kHz under QEMU. Actual CPU savings depend on the project and have not been measured on the S2400 DSP card.
+
 ## Changes in R1
 
 | Plugin and listening guide | Main change |
