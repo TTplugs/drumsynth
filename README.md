@@ -1,36 +1,36 @@
-# drumsynth · LV2 para S2400
+# drumsynth · LV2 for S2400
 
-Seis instrumentos independientes. La compilación S2400 selecciona una voz por biblioteca con `DRUMSYNTH_SINGLE_INDEX`. La compilación sin ese selector conserva el motor conjunto anterior.
+Six independent instruments. The S2400 build selects one voice per library with `DRUMSYNTH_SINGLE_INDEX`. Building without that selector retains the previous combined engine.
 
-## Cambios de R1
+## Changes in R1
 
-| Plugin y guía de escucha | Cambio principal |
+| Plugin and listening guide | Main change |
 | --- | --- |
-| [drumsynth-kick](docs/drumsynth-kick.md) | Tone controla el barrido inicial de hasta 36 semitonos. Su caída es independiente de la envolvente de volumen. |
-| [drumsynth-snare](docs/drumsynth-snare.md) | Dos resonancias de distinta duración modelan el cuerpo de la caja y se combinan con el ruido del bordón. |
-| [drumsynth-hihat](docs/drumsynth-hihat.md) | Dos bandas resonantes de ruido con excitaciones independientes definen el brillo y el cuerpo del charles. |
-| [drumsynth-tom](docs/drumsynth-tom.md) | Las resonancias a 1,59 y 2,14 veces la fundamental decaen de forma independiente. |
-| [drumsynth-clap](docs/drumsynth-clap.md) | Ráfagas de ruido con separación ajustada por Tone y una cola independiente. |
-| [drumsynth-sub808](docs/drumsynth-sub808.md) | El deslizamiento sigue la última tecla pulsada y distingue las notas de cada canal MIDI. |
+| [drumsynth-kick](docs/drumsynth-kick.md) | Tone sets the initial pitch sweep up to 36 semitones. Its decay is independent of the volume envelope. |
+| [drumsynth-snare](docs/drumsynth-snare.md) | Two resonances with different decay times form the drum body. Noise supplies the sound of the snare wires. |
+| [drumsynth-hihat](docs/drumsynth-hihat.md) | Two independently excited resonant noise bands shape the brightness and body of the hi-hat. |
+| [drumsynth-tom](docs/drumsynth-tom.md) | The two overtones at 1.59 and 2.14 times the fundamental decay independently. |
+| [drumsynth-clap](docs/drumsynth-clap.md) | Tone sets the spacing between noise bursts. The tail has its own envelope. |
+| [drumsynth-sub808](docs/drumsynth-sub808.md) | An 808-style bass voice with glide and last-note priority. It tracks held notes separately on each MIDI channel. |
 
-> Con tiempos cortos, Clap reproduce ahora el grupo entero y puede sonar más fuerte que antes.
+> At short envelope settings, Clap now plays the entire burst group and can sound louder than before.
 
-## Compilación e instalación
+## Build and install
 
-En Linux con GNU Make y los compiladores cruzados `aarch64-linux-gnu-g++` y `aarch64-linux-gnu-gcc`, ejecuta desde la raíz del repositorio
+On Linux, install GNU Make and the `aarch64-linux-gnu-g++` and `aarch64-linux-gnu-gcc` cross-compilers. Run this command from the repository root.
 
 ```sh
 make -j1 arm64-s2400
 ```
 
-Busca las carpetas `.lv2` en `s2400-lv2/`. Copia al directorio de plugins de la tarjeta la carpeta de cada plugin que quieras probar con su biblioteca `.so`, `manifest.ttl` y el otro archivo `.ttl`. Guarda la versión anterior fuera de la ruta de búsqueda para evitar duplicar la URI. Vuelve a escanear los plugins y empieza con el volumen bajo.
+Find the `.lv2` folders in `s2400-lv2/`. Copy each complete plugin folder to the card’s plugin directory, including the `.so` library, `manifest.ttl` and the other `.ttl` file. Move previous versions outside the scan path to avoid duplicate URIs. Rescan the plugins and start at low volume.
 
-## Comprobaciones
+## Verification
 
-Los binarios ARM64 de R1 se probaron en QEMU a 44,1 y 48 kHz. Las guías recogen los ajustes de escucha y las mediciones. Queda por comprobar el panel, el sonido y el consumo de CPU en la S2400 física.
+The R1 ARM64 builds were tested under QEMU at 44.1 and 48 kHz. See the listening guides for settings and measurements. The panel, sound and CPU load still need checking on a physical S2400.
 
 ## License
 
 GPL-2.0-only.
 
-[README de la versión anterior](https://github.com/TTplugs/drumsynth/blob/8e54e114b7bd8e07b05164d91c87f53394904d63/README.md)
+[Previous README](https://github.com/TTplugs/drumsynth/blob/8e54e114b7bd8e07b05164d91c87f53394904d63/README.md)
