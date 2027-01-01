@@ -1,19 +1,19 @@
-# drumsynth-sub808 · R1 para S2400
+# drumsynth-sub808 · R1 for S2400
 
-El deslizamiento sigue la última tecla pulsada y distingue las notas de cada canal MIDI.
+Glide follows the last key pressed and tracks notes separately on each MIDI channel.
 
-[Compilación e instalación](../README.md) · [Mediciones R1](drumsynth-sub808-resultados.txt)
+[Build and installation](../README.md) · [Measurements R1](drumsynth-sub808-resultados.txt)
 
-## Prueba de escucha
+## Listening test
 
-1. Pon Pitch y Oct a cero, AmpAtk a cero, AmpDec y AmpRel a 1, Tone a 0,25 y Glide a 0,25. Abre Cutoff y deja Drive, Reso, FEnv y Dist a cero.
-2. Mantén la nota MIDI 45 (110 Hz) y pulsa la 57 (220 Hz) antes de soltar la primera. Escucha el deslizamiento sin un segundo ataque. Suelta la 57 mientras mantienes la 45 para comprobar el regreso. Repite en sentido inverso.
-3. Deja un hueco entre notas o repite la misma tecla. Debe haber un ataque nuevo. Pon Glide a cero para disparar golpes individuales incluso si las notas se pisan.
-4. Si el secuenciador solo envía Note On, dos alturas distintas durante una cola activa pueden interpretarse como legato. Usa Glide a cero para recuperar los ataques separados o programa Note Off antes de cada nuevo golpe. Comprueba este punto con tus patrones antiguos.
+1. Zero Pitch, Oct and AmpAtk. Set AmpDec and AmpRel to 1 and Tone and Glide to 0.25. Open Cutoff and zero Drive, Reso, FEnv and Dist.
+2. Hold MIDI note 45 (110 Hz) and play 57 (220 Hz). Listen for a slide without another attack. Release 57 while holding 45 to hear the return. Reverse the sequence.
+3. Leave a gap or repeat the same key for a fresh attack. Set Glide to zero for distinct hits even when notes overlap.
+4. If the sequencer only sends Note On, two pitches during an active tail can trigger legato. Set Glide to zero or program Note Off before each hit. Check older patterns.
 
 ## Panel
 
-| Página | A | B | C | D |
+| Page | A | B | C | D |
 |---|---|---|---|---|
 | 1 | Pitch | Oct | Tone | AmpAtk |
 | 2 | AmpDec | AmpRel | FType | Cutoff |
@@ -21,23 +21,23 @@ El deslizamiento sigue la última tecla pulsada y distingue las notas de cada ca
 | 4 | FDec | FRel | DType | Dist |
 | 5 | Glide |  |  |  |
 
-## Modelo
+## Model
 
-R1 da prioridad a la última tecla pulsada y distingue los 128 números de nota de cada uno de los 16 canales MIDI. Con Glide activo, una nota distinta solapada conserva la fase y la envolvente del golpe inicial, incluida su velocidad. La envolvente sigue decayendo. Al soltar la última tecla sin otra pulsada, la cola termina de forma natural. Se admite Note Off y Note On con velocidad cero. La repetición de una misma tecla en el mismo canal vuelve a disparar el sonido.
+R1 tracks all 128 notes on each of 16 MIDI channels with last-key priority. With Glide on, a different overlapping note retains phase, the decaying envelope and initial velocity. Releasing the last held key lets the tail end naturally. Note Off and zero-velocity Note On both work. Repeating the same key on the same channel retriggers.
 
-El recorrido es uniforme en semitonos. Su duración en milisegundos se fija al empezar el cambio y vale 3 + 1800 × Glide². Al poner Glide a cero, el oscilador pasa directamente a la frecuencia de destino. El original utilizaba esa escala como constante de tiempo de una aproximación exponencial en Hz, por lo que un ajuste guardado puede sentirse distinto.
+Pitch travels evenly in semitones. Duration is fixed at the start of each slide at 3 + 1800 × Glide² ms. Setting Glide to zero jumps to the target. Saved patches may feel different because the original used that time constant for exponential movement in Hz.
 
-## Comprobaciones
+## Verification
 
-Dos compilaciones idénticas para ARM64 con GLIBC 2.17 y 2.27. En QEMU se midió el tiempo hasta la mitad musical de una octava entre 110 y 220 Hz con notas solapadas y Glide a 0,25.
+Two ARM64 builds were identical with GLIBC 2.17 and 2.27. QEMU measured time to the musical midpoint of an octave between 110 and 220 Hz with overlapping notes and Glide at 0.25.
 
-| Frecuencia | Original al subir | Original al bajar | R1 al subir | R1 al bajar |
+| Sample rate | Original up | Original down | R1 up | R1 down |
 |---|---|---|---|---|
-| 44,1 kHz | 61,79 ms | 101,84 ms | 57,78 ms | 57,76 ms |
-| 48 kHz | 61,77 ms | 101,81 ms | 57,77 ms | 57,75 ms |
+| 44.1 kHz | 61.79 ms | 101.84 ms | 57.78 ms | 57.76 ms |
+| 48 kHz | 61.77 ms | 101.81 ms | 57.77 ms | 57.75 ms |
 
-R1 alcanzó el destino en 115,5 ms con redondeo a muestras. En [el registro de medidas](drumsynth-sub808-resultados.txt), v0 es el original y v1 es R1. Las pruebas leen el estado del oscilador y la envolvente con la estructura de estas dos versiones. En legato el error de continuidad de fase fue inferior a 0,00001 radianes y la relación de amplitud de la envolvente entre muestras contiguas fue 0,99995. Se verificaron también el disparo en la muestra 79, la igualdad de audio al dividir el bloque, el retorno a la tecla anterior, los extremos MIDI, las notas repetidas y Glide a cero. La prueba de fallo de reserva, reintento y liberación de memoria empleó una copia instrumentada.
+R1 reached the target in 115.5 ms rounded to whole samples. The [measurement log](drumsynth-sub808-resultados.txt) labels the original v0 and R1 v1. Checks read oscillator and envelope state using each version’s layout. Legato phase continuity error stayed below 0.00001 radians and the envelope amplitude ratio across adjacent samples was 0.99995. Checks covered triggering at sample 79, identical split-block audio, return to the previous key, MIDI extremes, repeated notes and zero Glide. An instrumented copy covered allocation failure, retry and cleanup.
 
-Quedan pendientes la escucha, el panel, el comportamiento del secuenciador y el consumo de CPU en la S2400.
+Sound, panel layout, sequencer behaviour and CPU use still need checking on the S2400.
 
-Código base [TTplugs/drumsynth](https://github.com/TTplugs/drumsynth/tree/8e54e114b7bd8e07b05164d91c87f53394904d63).
+Base revision [TTplugs/drumsynth](https://github.com/TTplugs/drumsynth/tree/8e54e114b7bd8e07b05164d91c87f53394904d63).
