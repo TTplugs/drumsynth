@@ -1,40 +1,40 @@
-# drumsynth-clap · R1 para S2400
+# drumsynth-clap · R1 for S2400
 
-Ráfagas de ruido con separación ajustada por Tone y una cola independiente.
+Tone sets the spacing between noise bursts. The tail has its own envelope.
 
-[Compilación e instalación](../README.md) · [Mediciones R1](drumsynth-clap-resultados.txt)
+[Build and installation](../README.md) · [Measurements R1](drumsynth-clap-resultados.txt)
 
-## Prueba de escucha
+## Listening test
 
-1. Pon Pitch y Oct a cero, AmpAtk, AmpDec y AmpRel al mínimo, Cutoff abierto y Drive, Reso, FEnv y Dist a cero. Prueba Tone a 0, 0,50 y 1 con golpes aislados de igual velocidad. El primer impacto permanece en su sitio y el resto se abre.
-2. Sube AmpDec a 0,80 y AmpRel a 0,60. Escucha cómo aparece la cola tras el grupo. Si quieres una palma seca, baja ambos mandos.
-3. Varía Pitch para cambiar el color y vuelve a cero. La nota MIDI solo dispara y la velocidad regula el nivel. Toca varios golpes seguidos y comprueba la escucha en mono. Si el siguiente golpe llega antes del final del grupo, sustituye al anterior con una transición de 1,5 ms.
+1. Zero Pitch and Oct, minimise AmpAtk, AmpDec and AmpRel, open Cutoff and zero Drive, Reso, FEnv and Dist. Compare isolated hits at equal velocity with Tone at 0, 0.50 and 1. The first burst stays put as the rest spread out.
+2. Raise AmpDec to 0.80 and AmpRel to 0.60. Listen for the tail after the group. Lower both for a dry clap.
+3. Vary Pitch for colour and return to zero. MIDI notes trigger the clap and velocity controls level. Play repeated hits and check in mono. A hit before the group ends replaces it with a 1.5 ms transition.
 
 ## Panel
 
-| Página | A | B | C | D |
+| Page | A | B | C | D |
 |---|---|---|---|---|
 | 1 | Pitch | Oct | Tone | AmpAtk |
 | 2 | AmpDec | AmpRel | FType | Cutoff |
 | 3 | Reso | Drive | FEnv | FAtk |
 | 4 | FDec | FRel | DType | Dist |
 
-## Modelo
+## Model
 
-Cada disparo fija la separación según Tone. El ruido parte de una semilla reproducible al activar el plugin. Dos bandas centradas en 1250 y 4700 Hz con afinación neutra tienen ataques de 0,35 y 1,2 ms. La envolvente de amplitud mantiene el nivel objetivo hasta 6 ms después del inicio de la cuarta ráfaga. La cola filtrada tiene una constante interna de 105 ms y responde también a AmpDec y AmpRel.
+Each trigger reads Tone to determine spacing. Activation sets a repeatable noise seed. At neutral tuning, bands at 1250 and 4700 Hz have attacks of 0.35 and 1.2 ms. Amplitude holds its target until 6 ms after the fourth burst starts. The filtered tail has a 105 ms internal time constant and also responds to AmpDec and AmpRel.
 
-| Tone | Primera | Segunda | Tercera | Cuarta |
+| Tone | First | Second | Third | Fourth |
 |---|---|---|---|---|
 | 0 | 0 ms | 10 ms | 21 ms | 34 ms |
-| 0,50 | 0 ms | 16 ms | 33,6 ms | 54,4 ms |
-| 1 | 0 ms | 22 ms | 46,2 ms | 74,8 ms |
+| 0.50 | 0 ms | 16 ms | 33.6 ms | 54.4 ms |
+| 1 | 0 ms | 22 ms | 46.2 ms | 74.8 ms |
 
-## Comprobaciones
+## Design and verification
 
-Dos compilaciones ARM64 idénticas. En QEMU se probaron 44,1 y 48 kHz con velocidad 108, las tres posiciones de Tone de la tabla y AmpDec y AmpRel juntos al mínimo y al máximo. En los doce casos R1 conservó las cuatro ráfagas y las primeras 400 muestras fueron idénticas entre ajustes a cada frecuencia. Al mínimo, en el original solo se detectó la primera. En R1, con tiempos mínimos, la cuarta quedó entre −1,07 y +0,60 dB respecto a la primera.
+Two Linux ARM64 builds were identical. QEMU used 44.1 and 48 kHz, velocity 108, all three Tone settings above and AmpDec and AmpRel both at minimum or maximum. R1 retained four bursts in all twelve cases. The first 400 samples matched across settings at each rate. At minimum, only the first burst registered in the original. In R1 the fourth measured −1.07 to +0.60 dB relative to the first.
 
-En [el registro de medidas](drumsynth-clap-resultados.txt), GROUP distingue el original (v0), R1 (v1) y una simulación sobre la salida de R1 con dos reflexiones a 13 y 23 ms (v2). Se eligió la cola sin reflexiones para preservar la separación en posiciones medias y abiertas. Para cada inicio previsto, la prueba busca la mayor potencia media en ventanas de 2 ms que empiezan entre 0 y 6 ms después. Cuenta el golpe si supera el doble de la potencia de los 2 ms anteriores y el 1 % del primer máximo. El contraste se muestra hasta 100 dB. Es una medida de señal y no una prueba auditiva.
+In the [measurement log](drumsynth-clap-resultados.txt), GROUP compares the original (v0), R1 (v1) and R1 output with simulated reflections at 13 and 23 ms (v2). Omitting reflections preserved separation at medium and wide settings. For each expected onset, detection takes the greatest mean power in 2 ms windows starting 0–6 ms later. A hit must exceed both twice the preceding 2 ms power and 1% of the first peak. Reported contrast tops out at 100 dB. This measures signal power, not perception.
 
-Se comprobó la igualdad de los canales de síntesis, el paso de entrada estéreo, la continuidad al dividir bloques y el redisparo. El evento de la muestra 79 produjo audio en la 80 tras el filtro. Una copia instrumentada superó la prueba de fallo de reserva, reintento y liberación de memoria. Quedan pendientes la escucha, el panel y el consumo de CPU en la S2400.
+Checks covered matching synthesis channels, stereo pass-through, split blocks and retriggering. The event at sample 79 produced filtered audio at 80. An instrumented build passed allocation failure, retry and cleanup. Sound, panel layout and CPU use still need checking on the S2400.
 
-Código base [TTplugs/drumsynth](https://github.com/TTplugs/drumsynth/tree/8e54e114b7bd8e07b05164d91c87f53394904d63).
+Base revision [TTplugs/drumsynth](https://github.com/TTplugs/drumsynth/tree/8e54e114b7bd8e07b05164d91c87f53394904d63).
